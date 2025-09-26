@@ -322,5 +322,8 @@ return {
   {
     'nvim-telescope/telescope.nvim', tag = '0.1.8',
       dependencies = { 'nvim-lua/plenary.nvim' }
-    }
+  },
+  {
+    'lewis6991/gitsigns.nvim', opts = {}
+  }
 }

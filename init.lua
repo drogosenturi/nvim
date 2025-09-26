@@ -44,6 +44,7 @@ vim.o.tabstop = 2
 vim.o.smartindent = true
 vim.o.autoindent = true
 vim.o.expandtab = true
+vim.g.rust_recommended_style = 0 -- stop this shit from overriding my settings!
 
 -- clipbaord
 vim.o.clipboard = unnamedplus
@@ -55,6 +56,9 @@ vim.o.confirm = true
 -- [[ Set up keymaps ]] See `:h vim.keymap.set()`, `:h mapping`, `:h keycodes`
 -- nvimtree toggle
 vim.keymap.set({ 'n' }, '<A-Tab>', function () vim.cmd.NvimTreeToggle() end, opt )
+-- diagnostics
+vim.keymap.set({ 'n' }, 'U', function() vim.diagnostic.open_float() end, opt )
+
 -- Use <Esc> to exit terminal mode
 vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
 
@@ -79,6 +83,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
     vim.hl.on_yank()
   end,
 })
+
 
 -- vim.api.nvim_create_autocmd('return cursor', {
 --  callback = function()
