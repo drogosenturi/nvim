@@ -54,8 +54,10 @@ vim.o.clipboard = unnamedplus
 vim.o.confirm = true
 
 -- [[ Set up keymaps ]] See `:h vim.keymap.set()`, `:h mapping`, `:h keycodes`
+
 -- nvimtree toggle
 vim.keymap.set({ 'n' }, '<A-Tab>', function () vim.cmd.NvimTreeToggle() end, opt )
+
 -- diagnostics
 vim.keymap.set({ 'n' }, 'U', function() vim.diagnostic.open_float() end, opt )
 
@@ -111,20 +113,40 @@ vim.cmd('packadd! nohlsearch')
 
 -- package manager config
 require("config.lazy")
+
 -- load colorscheme
 require('catppuccin').setup({
   transparent_background = false,
   auto_integrations = true,
   mocha = function(mocha)
-    return {
-      LineNr = { fg = "#C5CDD9" }
-    }
+      return {
+          Comment = { fg = mocha.flamingo },
+          LineNr = { fg = "#C5CDD9" },
+      }
   end,
+  color_overrides = {
+    mocha = {
+      text = "#e0e0e0",
+      subtext1 = "#cccccc",
+      subtext0 = "#b8b8b8",
+      overlay2 = "#a3a3a3",
+      overlay1 = "#8c8c8c",
+      overlay0 = "#787878",
+      surface2 = "#636363",
+      surface1 = "#4f4f4f",
+      surface0 = "#3b3b3b",
+      base = "#262626",
+      mantle = "#1f1f1f",
+      crust = "#171717"
+    }
+  }
 })
-vim.cmd.colorscheme "catppuccin"
+
+-- vim.cmd.colorscheme "catppuccin"
+vim.cmd.colorscheme "quiet"
 
 -- trying to view the colorscheme so that I can edit it.
-local mocha = require("catppuccin.palettes").get_palette "mocha"
+-- local mocha = require("catppuccin.palettes").get_palette "mocha"
 -- print(mocha)
 
 -- setup related to LSPing
