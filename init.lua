@@ -3,6 +3,10 @@
 -- NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
 vim.g.mapleader = ' '
 
+-- disable netrw for nvim tree
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 -- [[ Setting options ]] See `:h vim.o`
 -- NOTE: You can change these options as you wish!
 -- For more options, you can see `:help option-list`
@@ -11,6 +15,9 @@ vim.g.mapleader = ' '
 
 -- Print the line number in front of each line
 vim.o.number = true
+
+-- 24bit color
+vim.opt.termguicolors = true
 
 -- Use relative line numbers, so that it is easier to jump with j, k. This will affect the 'number'
 -- option above, see `:h number_relativenumber`
@@ -39,8 +46,8 @@ vim.o.scrolloff = 10
 vim.o.list = true
 
 -- various tab options
-vim.o.shiftwidth = 2
-vim.o.tabstop = 2
+vim.o.shiftwidth = 4
+vim.o.tabstop = 4
 vim.o.smartindent = true
 vim.o.autoindent = true
 vim.o.expandtab = true
@@ -113,6 +120,9 @@ vim.cmd('packadd! nohlsearch')
 
 -- package manager config
 require("config.lazy")
+
+-- load nvim tree
+require("nvim-tree").setup()
 
 -- load colorscheme
 require('catppuccin').setup({
