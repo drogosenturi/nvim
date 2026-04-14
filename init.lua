@@ -247,6 +247,10 @@ cmp.setup({
 
 -- language servers <can be done manually like here or with :LspInstall>
 vim.lsp.enable('tailwindcss')
+vim.lsp.enable('clangd')
+vim.lsp.config('clangd', {
+    suppress = '*'
+})
 -- icons?
 require'nvim-web-devicons'.setup()
 require'nvim-highlight-colors'.setup()
